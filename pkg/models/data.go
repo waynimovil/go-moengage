@@ -22,7 +22,8 @@ type Alert struct {
 }
 
 type AlterPayloads struct {
-	SMS SMS `json:"SMS" validate:"required"`
+	WhatsApp *WhatsApp `json:"WHATSAPP,omitempty"`
+	SMS      SMS       `json:"SMS" validate:"required"`
 }
 
 type CustomerRequest struct {
@@ -39,6 +40,11 @@ type AttributesRequest struct {
 }
 
 type SMS struct {
+	Recipient  string      `json:"recipient"`
+	Attributes interface{} `json:"personalized_attributes"`
+}
+
+type WhatsApp struct {
 	Recipient  string      `json:"recipient"`
 	Attributes interface{} `json:"personalized_attributes"`
 }
